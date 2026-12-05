@@ -135,12 +135,8 @@ describe('GameBoard', () => {
       name: 'Клетка 2, 1: O'
     })
 
-    expect(winningCell).toHaveStyle({
-      backgroundColor: '#a5d6a7'
-    })
+    expect(winningCell).toHaveClass('game-cell-winning')
 
-    expect(otherCell).toHaveStyle({
-      backgroundColor: '#fff'
-    })
+    expect(otherCell).not.toHaveClass('game-cell-winning')
   })
 })

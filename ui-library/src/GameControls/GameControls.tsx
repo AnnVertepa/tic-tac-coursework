@@ -1,4 +1,3 @@
-
 type Difficulty = 'easy' | 'medium' | 'hard'
 
 interface GameControlsProps {
@@ -7,6 +6,7 @@ interface GameControlsProps {
   onNewGame: () => void
   onSurrender: () => void
   canSurrender: boolean
+  showDifficulty?: boolean
 }
 
 export const GameControls = ({
@@ -14,41 +14,43 @@ export const GameControls = ({
   onDifficultyChange,
   onNewGame,
   onSurrender,
-  canSurrender
+  canSurrender,
+  showDifficulty = true
 }: GameControlsProps) => {
   return (
-    <div style={{ marginTop: '20px' }}>
-      <label htmlFor="difficulty">Сложность ИИ: </label>
+    <div className="game-controls">
+      {showDifficulty && (
+        <div className="difficulty-control">
+          <label htmlFor="difficulty">
+            Сложность ИИ:
+          </label>
 
-      <select
-        id="difficulty"
-        value={difficulty}
-        onChange={event =>
-          onDifficultyChange(event.target.value as Difficulty)
-        }
-        style={{
-          padding: '8px',
-          marginRight: '12px'
-        }}
-      >
-        <option value="easy">Лёгкая</option>
-        <option value="medium">Средняя</option>
-        <option value="hard">Сложная</option>
-      </select>
+          <select
+            id="difficulty"
+            value={difficulty}
+            onChange={event =>
+              onDifficultyChange(event.target.value as Difficulty)
+            }
+          >
+            <option value="easy">Лёгкая</option>
+            <option value="medium">Средняя</option>
+            <option value="hard">Сложная</option>
+          </select>
+        </div>
+      )}
 
-      <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          marginTop: '15px'
-        }}
-      >
-        <button type="button" onClick={onNewGame}>
+      <div className="game-actions">
+        <button
+          type="button"
+          className="button-primary"
+          onClick={onNewGame}
+        >
           Новая игра
         </button>
 
         <button
           type="button"
+          className="button-secondary"
           onClick={onSurrender}
           disabled={!canSurrender}
         >
